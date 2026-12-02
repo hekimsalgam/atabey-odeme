@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f1e8">
+<meta name="description" content="Atabey İskender — Gelenekten gelen eşsiz lezzet.">
+<title>Atabey İskender — Gelenekten Gelen Lezzet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f4f1e8;--green:#0b4a38;--green2:#08382a;--lime:#e3f06b;--sage:#d3e3d1;--sand:#e7ddc6;--ink:#111611;--mute:#6c6f66;
+  --font:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ios:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.menu-open{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+::selection{background:var(--lime);color:var(--ink)}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.kicker{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+
+/* ---------- açılış ---------- */
+.loader{position:fixed;inset:0;background:var(--cream);z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s ease,visibility .8s,transform 1s var(--ios)}
+.loader.done{opacity:0;visibility:hidden;transform:scale(1.06)}
+.loader-mark{font:600 54px/1 var(--font);letter-spacing:-.05em;color:var(--green);animation:pop 1s var(--spring) both}
+.loader-mark span{color:#9bbf3a}
+.loader-line{width:110px;height:2px;background:#d9d6c8;margin-top:22px;overflow:hidden;border-radius:2px}
+.loader-line i{display:block;width:45%;height:100%;background:var(--green);animation:loadline 1.1s ease-in-out infinite}
+@keyframes loadline{from{transform:translateX(-110%)}to{transform:translateX(240%)}}
+@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.scroll-progress{position:fixed;top:0;left:0;width:0;height:2px;background:var(--green);z-index:1001}
+
+/* ---------- üst menü ---------- */
+.topbar{position:fixed;z-index:50;top:0;left:0;right:0;height:64px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 4vw;
+  background:var(--cream);border-bottom:1px solid rgba(17,22,17,.08);transition:background .5s,box-shadow .5s,height .5s var(--ios)}
+.topbar.scrolled{height:58px;background:rgba(244,241,232,.74);-webkit-backdrop-filter:saturate(190%) blur(22px);backdrop-filter:saturate(190%) blur(22px);box-shadow:0 8px 30px rgba(17,22,17,.07)}
+.nav-left,.nav-right{display:flex;align-items:center;gap:30px}
+.nav-right{justify-content:flex-end}
+.topbar a.nl{font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:500;position:relative;transition:opacity .3s,transform .4s var(--spring)}
+.topbar a.nl:hover{opacity:.6}
+.topbar a.nl:active{transform:scale(.94)}
+.brand{font:700 25px/1 var(--font);letter-spacing:-.055em;color:var(--green);display:inline-flex;align-items:baseline;gap:5px;transition:transform .5s var(--spring)}
+.brand small{font:500 11px var(--font);letter-spacing:.02em;color:var(--green);opacity:.7}
+.brand:hover{transform:scale(1.05)}
+.nav-cta{display:inline-flex;align-items:center;background:var(--green);color:#fff;font-size:11px;letter-spacing:.05em;text-transform:uppercase;font-weight:500;padding:10px 18px;border-radius:999px;transition:transform .5s var(--spring),background .3s}
+.nav-cta:hover{transform:scale(1.07);background:var(--green2)}
+.nav-cta:active{transform:scale(.93)}
+.menu-toggle{display:none;justify-self:end;background:none;border:0;width:42px;height:42px;padding:11px;cursor:pointer;grid-column:3}
+.menu-toggle i{display:block;height:1.5px;background:var(--ink);margin:6px 0;transition:transform .5s var(--spring),opacity .3s}
+.menu-toggle.active i:first-child{transform:translateY(3.7px) rotate(45deg)}
+.menu-toggle.active i:last-child{transform:translateY(-3.7px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:45;background:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:90px 8vw 40px;gap:2px;opacity:0;visibility:hidden;transform:translateY(-3%) scale(.98);transition:opacity .45s,visibility .45s,transform .7s var(--ios)}
+.mobile-menu.open{opacity:1;visibility:visible;transform:none}
+.mobile-menu a{font:400 clamp(34px,10vw,52px)/1.15 var(--font);letter-spacing:-.04em;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .8s var(--spring)}
+.mobile-menu.open a{opacity:1;transform:none}
+.mobile-menu.open a:nth-child(1){transition-delay:.08s}.mobile-menu.open a:nth-child(2){transition-delay:.14s}.mobile-menu.open a:nth-child(3){transition-delay:.2s}.mobile-menu.open a:nth-child(4){transition-delay:.26s}.mobile-menu.open a:nth-child(5){transition-delay:.32s}.mobile-menu.open a:nth-child(6){transition-delay:.38s}
+.mobile-menu a.m-cta{margin-top:22px;align-self:flex-start;font:500 14px var(--font);letter-spacing:.05em;text-transform:uppercase;background:var(--green);color:#fff;padding:15px 26px;border-radius:999px}
+
+/* ---------- tuşlar ---------- */
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;border:0;cursor:pointer;border-radius:999px;padding:15px 26px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  transition:transform .55s var(--spring),background .3s,box-shadow .4s}
+.btn::before{content:"";position:absolute;inset:-120% auto -120% -35%;width:25%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:rotate(22deg) translateX(-220%);transition:transform .9s var(--ios);z-index:-1}
+.btn:hover::before{transform:rotate(22deg) translateX(850%)}
+.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.btn:active{transform:scale(.94);transition-duration:.12s}
+.btn-lime{background:var(--lime);color:var(--ink)}
+.btn-green{background:var(--green);color:#fff}
+.btn-line{background:transparent;border:1.5px solid currentColor}
+.tap-feedback{animation:iosTap .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes iosTap{0%{scale:1}35%{scale:.955}68%{scale:1.025}100%{scale:1}}
+.tap-ripple{position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.4);transform:scale(0);animation:rippleOut .65s ease-out forwards}
+@keyframes rippleOut{to{transform:scale(1);opacity:0}}
+
+/* ---------- giriş animasyonu ---------- */
+.reveal{opacity:0;transform:translateY(38px) scale(.97);filter:blur(7px);transition:opacity .9s ease,transform 1.15s var(--spring),filter .8s ease}
+.reveal.visible{opacity:1;transform:none;filter:none}
+.delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}.delay-3{transition-delay:.3s}
+
+/* ---------- hero ---------- */
+.hero{position:relative;margin-top:64px;height:calc(100svh - 64px);min-height:560px;max-height:980px;overflow:hidden;background:#222;color:#fff}
+.hero-image{position:absolute;inset:-6% 0 0;background:url("https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=2200&q=90") center 50%/cover;transform:scale(1.1);animation:heroZoom 2.4s var(--ios) .2s forwards;will-change:transform}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.18) 38%,rgba(0,0,0,0) 62%)}
+.hero-content{position:absolute;left:4vw;right:4vw;bottom:clamp(30px,6vh,64px);max-width:860px}
+.hero .kicker{opacity:.9;margin-bottom:14px;display:block}
+.hero h1{font:400 clamp(46px,8vw,112px)/.96 var(--font);letter-spacing:-.05em;margin:0 0 18px}
+.hero h1 em{font-style:normal;opacity:.82}
+.hero-lead{max-width:440px;font-size:15px;line-height:1.6;color:rgba(255,255,255,.88);margin:0 0 24px}
+.hero-actions{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.text-link{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;border-bottom:1.5px solid rgba(255,255,255,.7);padding-bottom:3px;transition:opacity .3s}
+.text-link:hover{opacity:.7}
+.hero-badge{position:absolute;right:4vw;bottom:clamp(30px,6vh,64px);width:116px;height:116px;border-radius:50%;background:var(--lime);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:10px;letter-spacing:.08em;font-weight:600;line-height:1.35;animation:drift 8s ease-in-out infinite,pop 1.2s var(--spring) 1.6s both}
+.hero-badge b{font-size:26px;line-height:1}
+@keyframes drift{0%,100%{translate:0 0;rotate:-8deg}50%{translate:0 -12px;rotate:6deg}}
+
+/* ---------- bölüm: iki kolon ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:min(760px,100svh)}
+.split-text{padding:clamp(56px,9vw,120px) 4vw;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.split h2,.sec-title{font:400 clamp(40px,5.6vw,84px)/.98 var(--font);letter-spacing:-.05em;margin:18px 0 28px}
+.split p{font-size:clamp(16px,1.4vw,19px);line-height:1.6;max-width:480px;margin:0 0 22px}
+.under-link{display:inline-flex;gap:10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;border-bottom:1.5px solid currentColor;padding-bottom:4px;transition:gap .4s var(--spring)}
+.under-link:hover{gap:18px}
+.split-img{padding:clamp(20px,3vw,48px) 4vw clamp(20px,3vw,48px) 0}
+.split-img .frame{height:100%;min-height:420px;border-radius:26px;overflow:hidden}
+.split-img img,.split-photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ios)}
+.split-img .frame:hover img{transform:scale(1.05)}
+.intro{background:var(--sage)}
+.quote{background:var(--sand)}
+.quote .split-photo{overflow:hidden;position:relative;min-height:420px;background:var(--sand)}.quote .split-photo img{position:absolute;inset:0}
+.quote .split-photo:hover img{transform:scale(1.04)}
+.quote .quote-mark{font:400 80px/.6 var(--font);color:var(--green)}
+
+/* ---------- menü ---------- */
+.menu-section{padding:clamp(70px,9vw,120px) 4vw;background:#fff}
+.menu-head{text-align:center}
+.menu-head .sec-title{margin:14px 0 8px}
+.menu-desc{text-align:center;color:var(--mute);font-size:15px;margin:6px 0 0;min-height:24px;transition:opacity .3s}
+.menu-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 34px;margin:30px auto 0;max-width:1100px}
+.tab{background:none;border:0;cursor:pointer;position:relative;padding:8px 0 20px;font:400 clamp(20px,2.5vw,32px)/1.1 var(--font);letter-spacing:-.04em;color:#a2a49b;transition:color .4s,transform .5s var(--spring)}
+.tab:hover{color:var(--ink)}
+.tab:active{transform:scale(.94)}
+.tab.active{color:var(--ink)}
+.tab::after{content:"";position:absolute;left:50%;bottom:4px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--ink);transform:scale(0) translateY(-8px);opacity:0;transition:transform .6s var(--spring),opacity .3s}
+.tab.active::after{transform:none;opacity:1}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 24px;margin:34px auto 0;max-width:1240px}
+.p-card{cursor:pointer;min-width:0;animation:cardIn 1s var(--spring) both;animation-delay:calc(var(--i)*70ms)}
+@keyframes cardIn{from{opacity:0;transform:translateY(46px) scale(.95);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
+.p-img{position:relative;aspect-ratio:1/.9;border-radius:20px;overflow:hidden;background:#ece9df;transition:transform .7s var(--spring),box-shadow .5s}
+.p-img img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ios)}
+.p-card:hover .p-img{transform:translateY(-6px);box-shadow:0 24px 44px rgba(17,22,17,.16)}
+.p-card:hover .p-img img{transform:scale(1.06)}
+.p-card:active .p-img{transform:scale(.97)}
+.p-tag{position:absolute;left:12px;top:12px;background:var(--lime);font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.p-meta{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-top:16px}
+.p-meta h3{margin:0;font:500 15px/1.3 var(--font);text-transform:uppercase;letter-spacing:.01em}
+.p-meta span{font-size:14px;color:var(--mute);white-space:nowrap}
+.p-more{display:inline-flex;gap:8px;margin-top:8px;font-size:12px;font-weight:500;transition:gap .4s var(--spring)}
+.p-card:hover .p-more{gap:14px}
+.menu-note{text-align:center;color:var(--mute);font-size:13px;margin:56px 0 0}
+
+/* ürün penceresi */
+.food-modal{position:fixed;inset:0;z-index:1200;background:rgba(10,18,13,.5);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center;padding:22px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.food-modal.open{opacity:1;visibility:visible}
+.modal-panel{width:min(860px,100%);display:grid;grid-template-columns:1.05fr .95fr;background:var(--cream);border-radius:30px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.35);transform:translateY(40px) scale(.9);transition:transform .75s var(--spring)}
+.food-modal.open .modal-panel{transform:none}
+.modal-image-wrap{min-height:400px;background:#ddd}
+.modal-image-wrap img{width:100%;height:100%;object-fit:cover}
+.modal-details{padding:44px 38px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.modal-details h3{font:400 clamp(28px,4vw,42px)/1.05 var(--font);letter-spacing:-.04em;margin:14px 0 10px}
+.modal-details p{font-size:14px;line-height:1.7;color:var(--mute);margin:0}
+.modal-price{font:500 22px var(--font);color:var(--green);margin:16px 0 24px}
+.modal-close{position:absolute;top:18px;right:18px;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:rgba(244,241,232,.9);font-size:26px;line-height:1;cursor:pointer;transition:transform .5s var(--spring)}
+.modal-close:hover{transform:rotate(90deg) scale(1.08)}
+
+/* ---------- galeri ---------- */
+.gallery-section{background:var(--cream);padding:clamp(70px,9vw,120px) 4vw}
+.section-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+.section-top .sec-title{margin-bottom:0}
+.section-top>p{color:var(--mute);margin:0 0 8px;max-width:260px}
+.gallery-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:18px;margin:46px auto 0;max-width:1240px}
+.gallery-item{position:relative;border-radius:22px;overflow:hidden;height:340px;background:#ddd9cc}
+.gallery-item.gallery-large{height:440px}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform 1.3s var(--ios)}
+.gallery-item:hover img{transform:scale(1.06)}
+.gallery-item span{position:absolute;left:16px;bottom:16px;background:rgba(244,241,232,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:8px 14px;border-radius:999px;font-size:10px;letter-spacing:.08em;font-weight:600}
+
+/* ---------- rezervasyon ---------- */
+.reservation{background:var(--green);color:var(--cream);display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:600px}
+.reservation .res-text{padding:clamp(60px,9vw,120px) 4vw;display:flex;flex-direction:column;justify-content:center}
+.reservation h2{font:400 clamp(42px,6vw,88px)/.97 var(--font);letter-spacing:-.05em;margin:18px 0 24px}
+.reservation h2 em{font-style:normal;color:var(--lime)}
+.reservation p{max-width:430px;font-size:16px;color:rgba(244,241,232,.82);margin:0 0 30px}
+.res-img{padding:clamp(20px,3vw,48px) 4vw clamp(20px,3vw,48px) 0}
+.res-img .frame{height:100%;min-height:380px;border-radius:26px;overflow:hidden;background:url("https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1600&q=85") center/cover}
+
+/* ---------- adres ---------- */
+.address-section{background:#fff;padding:clamp(60px,8vw,100px) 4vw}
+.address-wrap{max-width:1100px;margin:0 auto}
+.address-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 28px 24px 34px;border-radius:999px;border:1.5px solid var(--green);background:var(--cream);cursor:pointer;text-align:left;transition:transform .6s var(--spring),box-shadow .5s}
+.address-toggle:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(11,74,56,.14)}
+.address-toggle:active{transform:scale(.985)}
+.address-toggle small{display:block;font-size:10px;letter-spacing:.1em;color:var(--green);font-weight:600;margin-bottom:4px}
+.address-toggle strong{font:400 clamp(26px,4vw,40px)/1.05 var(--font);letter-spacing:-.04em}
+.address-play{flex:none;width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:26px;font-style:normal;transition:transform .7s var(--spring)}
+.address-section.open .address-play{transform:rotate(135deg)}
+.address-panel{display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;transition:grid-template-rows .9s var(--ios),opacity .7s ease,margin .9s var(--ios)}
+.address-section.open .address-panel{grid-template-rows:1fr;opacity:1;margin-top:26px}
+.address-panel>div{overflow:hidden;min-height:0}
+.address-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:start}
+.address-video{border-radius:28px;overflow:hidden;background:#000;aspect-ratio:9/16;box-shadow:0 30px 70px rgba(0,0,0,.25)}
+.address-video video{width:100%;height:100%;object-fit:cover;display:block}
+.address-info{display:flex;flex-direction:column;gap:20px}
+.address-map{border-radius:28px;overflow:hidden;height:clamp(280px,48vw,460px);background:var(--sage)}
+.address-map iframe{width:100%;height:100%;border:0;display:block}
+.address-details span{font-size:10px;letter-spacing:.1em;color:var(--green);font-weight:600}
+.address-details p{margin:10px 0 0;color:var(--mute);font-size:15px}
+.address-details a.tel{color:var(--ink);font:500 26px var(--font);letter-spacing:-.03em}
+.address-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+
+/* ---------- iletişim (en alt) ---------- */
+.contact-section{background:var(--sage);padding:clamp(70px,9vw,120px) 4vw}
+.contact-showcase{max-width:760px;margin:0 auto;text-align:center}
+.contact-showcase .sec-title{margin:16px 0 18px}
+.contact-showcase>p{font-size:17px;color:#46564b;margin:0 0 38px}
+.contact-actions{display:grid;gap:14px;max-width:620px;margin:0 auto}
+.contact-pill{min-height:66px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:14px;padding:16px 24px;font-size:14px;font-weight:600;border:1.5px solid transparent;transition:transform .55s var(--spring),box-shadow .45s,background .3s,color .3s}
+.contact-pill span{font-size:17px;transition:transform .4s var(--spring)}
+.contact-pill:hover{transform:translateY(-4px) scale(1.015);box-shadow:0 16px 36px rgba(11,74,56,.2)}
+.contact-pill:hover span{transform:translate(4px,-3px)}
+.contact-pill:active{transform:scale(.95)}
+.contact-pill-primary{background:var(--green);color:#fff}
+.contact-pill-outline{background:rgba(255,255,255,.35);border-color:var(--green);color:var(--green)}
+.contact-pill-outline:hover{background:#fff}
+.contact-maker{min-height:66px;border-radius:999px;background:var(--green2);color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:14px 22px}
+.maker-label{font-size:10px;letter-spacing:.12em;color:var(--lime);font-weight:600}
+.contact-maker strong{font-size:14px;letter-spacing:.06em;display:flex;align-items:center;gap:8px}
+.verified-badge{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#2588e8;color:#fff;font:800 10px Arial;box-shadow:0 0 0 2px rgba(37,136,232,.25),0 0 13px rgba(37,136,232,.45)}
+.sosyal-bar{margin:26px auto 0;max-width:620px;background:var(--green2);border-radius:28px;padding:12px;display:flex;gap:10px}
+.sosyal-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;padding:15px 10px;border-radius:20px;color:#fff;font-weight:700;font-size:15px;text-align:left;transition:transform .55s var(--spring),filter .3s}
+.sosyal-btn:hover{transform:translateY(-3px)}
+.sosyal-btn:active{transform:scale(.94)}
+.sosyal-btn svg{width:30px;height:30px;flex:none}
+.sosyal-btn small{display:block;font-size:11px;font-weight:500;opacity:.9}
+.insta-btn2{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.wa-btn2{background:linear-gradient(180deg,#2ee66b,#12a94a)}
+.contact-phone{display:flex;flex-direction:column;gap:8px;margin-top:38px;align-items:center}
+.contact-phone span{font-size:10px;letter-spacing:.12em;color:var(--green);font-weight:600}
+.contact-phone a{font:500 clamp(28px,4vw,40px) var(--font);letter-spacing:-.04em}
+.contact-phone a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+
+/* ---------- alt bilgi ---------- */
+.footer{background:var(--green);color:var(--cream);padding:54px 4vw 22px;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:25px}
+.footer .brand{color:var(--cream)}.footer .brand small{color:var(--cream)}
+.footer>p{font:400 18px var(--font);letter-spacing:-.02em;color:var(--lime);text-align:center;margin:0}
+.back-top{justify-self:end;font-size:11px;letter-spacing:.08em;font-weight:600;border:1.5px solid rgba(244,241,232,.5);padding:11px 18px;border-radius:999px;transition:transform .5s var(--spring),background .3s,color .3s}
+.back-top:hover{background:var(--lime);color:var(--ink);border-color:var(--lime);transform:translateY(-3px)}
+.footer-bottom{grid-column:1/-1;border-top:1px solid rgba(244,241,232,.2);padding-top:20px;margin-top:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;color:rgba(244,241,232,.65);font-size:11px;letter-spacing:.06em}
+.creator-credit{display:flex;align-items:center;gap:8px}
+.creator-credit strong{color:#fff;font-weight:600}
+
+.toast{position:fixed;z-index:1300;left:50%;bottom:28px;transform:translate(-50%,160%);background:rgba(17,22,17,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#fff;padding:13px 22px;border-radius:999px;font-size:13px;transition:transform .7s var(--spring)}
+.toast.show{transform:translate(-50%,0)}
+
+/* ---------- mobil ---------- */
+@media(max-width:1000px){
+  .nav-left,.nav-right{gap:20px}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .gallery-item.gallery-large{grid-column:1/-1;height:380px}
+  .gallery-item{height:280px}
+}
+@media(max-width:820px){
+  .topbar{grid-template-columns:1fr auto 1fr;padding:0 5vw}
+  .nav-left,.nav-right{display:none}
+  .topbar .brand{grid-column:1/3;justify-self:start}
+  .menu-toggle{display:block}
+  .split,.reservation{grid-template-columns:1fr}
+  .split-text{padding:64px 6vw 40px}
+  .split-img,.res-img{padding:0 6vw 40px}
+  .split-img .frame,.res-img .frame{min-height:320px;height:340px}
+  .quote .split-photo{height:380px;order:2}
+  .reservation .res-text{padding:64px 6vw 36px}
+  .hero-badge{width:84px;height:84px;font-size:8px;top:22px;bottom:auto;right:5vw}
+  .hero-badge b{font-size:20px}
+  .hero-content{left:5vw;right:5vw}
+  .menu-section,.gallery-section,.address-section,.contact-section{padding-inline:5vw}
+  .menu-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:24px;margin-inline:-5vw;padding-inline:5vw;scrollbar-width:none}
+  .menu-tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none}
+  .product-grid{gap:30px 14px}
+  .p-meta{flex-direction:column;gap:4px}
+  .p-meta h3{font-size:12px}
+  .modal-panel{grid-template-columns:1fr;max-height:88svh;overflow:auto;border-radius:30px 30px 0 0;transform:translateY(100%)}
+  .food-modal{align-items:flex-end;padding:0}
+  .modal-image-wrap{min-height:0;height:250px}
+  .modal-details{padding:26px 24px 32px}
+  .address-grid{grid-template-columns:1fr}
+  .address-map{height:300px}
+  .address-toggle{padding:18px 20px 18px 26px}
+  .address-play{width:46px;height:46px}
+  .footer{grid-template-columns:1fr 1fr;padding:44px 5vw 20px}
+  .footer>p{display:none}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:480px){
+  .gallery-grid{grid-template-columns:1fr}
+  .gallery-item,.gallery-item.gallery-large{height:260px}
+  .sosyal-bar{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none;filter:none}
+}
+
+/* ---------- sepet ve güvenli ödeme arayüzü ---------- */
+.cart-fab{position:fixed;right:20px;bottom:22px;z-index:70;border:0;border-radius:999px;background:var(--green);color:#fff;padding:14px 19px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 34px #0b4a3833;cursor:pointer;transition:transform .45s var(--spring),background .3s}
+.cart-fab:active{transform:scale(.94)}
+.cart-count{display:grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--lime);color:var(--ink);font-size:12px;font-weight:700}
+.cart-layer{position:fixed;inset:0;z-index:120;background:#07130f66;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.cart-layer.open{opacity:1;visibility:visible}
+.cart-panel{position:absolute;right:0;top:0;height:100%;width:min(510px,100%);background:var(--cream);padding:26px;overflow:auto;transform:translateX(35px);transition:transform .55s var(--ios);border-radius:24px 0 0 24px}
+.cart-layer.open .cart-panel{transform:none}
+.cart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.cart-head h2{margin:0;font-size:26px;letter-spacing:-.04em;color:var(--green)}
+.cart-close{border:0;background:#e5e1d5;width:42px;height:42px;border-radius:50%;font-size:23px;cursor:pointer}
+.cart-list{display:grid;gap:10px}
+.cart-line{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:14px}
+.cart-line strong{display:block;font-size:14px}.cart-line small{color:var(--mute)}
+.cart-actions{display:flex;align-items:center;gap:8px}
+.cart-actions button{border:0;background:#e9e6dc;border-radius:50%;width:30px;height:30px;font-size:18px;cursor:pointer}
+.cart-total{display:flex;justify-content:space-between;border-top:1px solid #d5d1c5;margin-top:18px;padding-top:18px;font-weight:700;font-size:18px}
+.checkout-form{display:grid;gap:11px;margin-top:20px}
+.checkout-form label{font-size:12px;font-weight:600;color:var(--green)}
+.checkout-form input,.checkout-form textarea{display:block;width:100%;margin-top:5px;border:1px solid #d8d4c8;border-radius:13px;padding:13px 14px;background:#fff;outline:none}
+.checkout-form input:focus,.checkout-form textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #0b4a3814}
+.checkout-submit{width:100%;border:0;border-radius:999px;background:var(--green);color:white;padding:16px;font-weight:700;cursor:pointer;margin-top:4px;transition:transform .4s var(--spring),opacity .3s}
+.checkout-submit:active{transform:scale(.98)}
+.checkout-submit:disabled{opacity:.5;cursor:not-allowed}
+.checkout-note{font-size:11px;color:var(--mute);line-height:1.5}
+.payment-frame{display:none;margin-top:18px;border:1px solid #dedacd;border-radius:18px;overflow:hidden;background:white}
+.payment-frame.open{display:block}
+.payment-frame iframe{width:100%;height:680px;border:0}
+.empty-cart{padding:30px 16px;text-align:center;color:var(--mute);background:#fff;border-radius:16px}
+@media(max-width:600px){.cart-panel{padding:20px 16px;border-radius:0;width:100%}.cart-fab{right:14px;bottom:16px}}
+
+</style>
+</head>
+<body>
+<noscript><style>.reveal{opacity:1;transform:none;filter:none}.loader{display:none}</style></noscript>
+
+<div class="loader" id="loader" aria-label="Yükleniyor">
+  <div class="loader-mark">atabey<span>.</span></div>
+  <div class="loader-line"><i></i></div>
+</div>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="topbar" id="top">
+  <nav class="nav-left" aria-label="Ana menü">
+    <a class="nl" href="#hikayemiz">Hikâyemiz</a>
+    <a class="nl" href="#menu">Menümüz</a>
+    <a class="nl" href="#galeri">Galeri</a>
+  </nav>
+  <a class="brand" href="#anasayfa" aria-label="Atabey İskender ana sayfa">atabey<small>iskender</small></a>
+  <nav class="nav-right" aria-label="İkinci menü">
+    <a class="nl" href="#adres">Adres</a>
+    <a class="nl" href="#iletisim">İletişim</a>
+    <a class="nav-cta" href="#rezervasyon">Masa ayırt</a>
+  </nav>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç" aria-expanded="false"><i></i><i></i></button>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#anasayfa">Ana sayfa</a><a href="#hikayemiz">Hikâyemiz</a><a href="#menu">Menümüz</a><a href="#galeri">Galeri</a><a href="#adres">Adres</a><a href="#iletisim">İletişim</a>
+  <a class="m-cta" href="#rezervasyon">Masa ayırt</a>
+</div>
+
+<main>
+  <section class="hero" id="anasayfa">
+    <div class="hero-image"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-content">
+      <span class="kicker reveal">Adana’nın en lezzetli iskenderi</span>
+      <h1 class="reveal delay-1">Bir tabaktan<br><em>çok daha fazlası.</em></h1>
+      <p class="hero-lead reveal delay-2">1990 yılından beri gelen lezzet geleneği. Özenle hazırlanan İskender ile sofranızda unutulmaz anlara yer açın.</p>
+      <div class="hero-actions reveal delay-3">
+        <a class="btn btn-lime" href="#menu">Menüyü keşfet <span>→</span></a>
+        <a class="text-link" href="#hikayemiz">Hikâyemizi keşfet ↓</a>
+      </div>
+    </div>
+    <div class="hero-badge" aria-hidden="true"><span>1990’DAN</span><b>✳</b><span>BERİ</span></div>
+  </section>
+
+  <section class="split intro" id="hikayemiz">
+    <div class="split-text">
+      <span class="kicker reveal">01 / Atabey’i tanıyın</span>
+      <div>
+        <h2 class="reveal delay-1">Lezzetin merkezinde ustalık ve özen var.</h2>
+        <p class="reveal delay-2">1990 yılından beri Atabey İskender, geleneksel lezzet anlayışına duyduğu saygıyla sofralara konuk oluyor. Amacımız yalnızca yemek sunmak değil; Adana’nın en lezzetli İskender deneyimini, sevdiklerinizle paylaşacağınız güzel anlara dönüştürmek.</p>
+        <a class="under-link reveal delay-3" href="#menu">Lezzetlerimizi tanıyın <span>→</span></a>
+      </div>
+    </div>
+    <div class="split-img reveal delay-1"><div class="frame"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1800&q=85" alt="Özenle hazırlanmış ızgara lezzetleri"></div></div>
+  </section>
+
+  <section class="menu-section" id="menu">
+    <div class="menu-head reveal">
+      <div class="kicker">02 / Lezzet seçkisi</div>
+      <h2 class="sec-title">Menümüz</h2>
+    </div>
+    <div class="menu-tabs reveal delay-1" id="menuTabs" role="tablist" aria-label="Menü kategorileri"></div>
+    <p class="menu-desc" id="menuDesc"></p>
+    <div class="product-grid" id="productGrid" aria-live="polite"></div>
+    <p class="menu-note">Fiyatlar ve ürün içerikleri hakkında bilgi almak için bizimle iletişime geçebilirsiniz.</p>
+  </section>
+
+  <div class="food-modal" id="foodModal" aria-hidden="true">
+    <button class="modal-close" id="modalClose" aria-label="Kapat">×</button>
+    <div class="modal-panel"><div class="modal-image-wrap"><img id="modalImage" src="" alt=""></div><div class="modal-details"><span class="kicker">Atabey İskender · Lezzetin adresi</span><h3 id="modalTitle"></h3><p id="modalDescription"></p><div class="modal-price" id="modalPrice"></div><a class="btn btn-green" id="modalCta" href="#iletisim">Bilgi al <span>→</span></a></div></div>
+  </div>
+
+  <section class="split quote">
+    <div class="split-text">
+      <span class="kicker reveal">Atabey İskender · Sofranızın güzel bir parçası</span>
+      <div>
+        <span class="quote-mark reveal">“</span>
+        <h2 class="reveal delay-1">Güzel yemek, güzel anılar biriktirir.</h2>
+        <a class="under-link reveal delay-2" href="#rezervasyon">Masa ayırt <span>→</span></a>
+      </div>
+    </div>
+    <div class="split-photo reveal delay-1"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=85" alt="Restoran atmosferi"></div>
+  </section>
+
+  <section class="gallery-section" id="galeri">
+    <div class="section-top reveal"><div><div class="kicker">03 / Lezzetten kareler</div><h2 class="sec-title" style="margin-top:14px">Göz alıcı sunumlar.</h2></div><p>Her ayrıntıda özen,<br>her sunumda karakter.</p></div>
+    <div class="gallery-grid">
+      <div class="gallery-item gallery-large reveal"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1300&q=85" alt="Izgara lezzetleri"><span>01 — LEZZET</span></div>
+      <div class="gallery-item reveal delay-1"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=900&q=85" alt="Özel yemek sunumu"><span>02 — SUNUM</span></div>
+      <div class="gallery-item reveal delay-2"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85" alt="Restoran atmosferi"><span>03 — ATMOSFER</span></div>
+    </div>
+  </section>
+
+  <section class="reservation" id="rezervasyon">
+    <div class="res-text">
+      <div class="kicker reveal">04 / Sizi bekliyoruz</div>
+      <h2 class="reveal delay-1">Güzel bir sofrada <em>buluşalım.</em></h2>
+      <p class="reveal delay-2">Özel günleriniz ve masa talepleriniz için bizimle iletişime geçin. Sizi Atabey İskender'de ağırlamaktan mutluluk duyarız.</p>
+      <div class="reveal delay-3"><a class="btn btn-lime" href="#iletisim">İletişime geç <span>→</span></a></div>
+    </div>
+    <div class="res-img reveal delay-1"><div class="frame"></div></div>
+  </section>
+
+  <section class="address-section" id="adres">
+    <div class="address-wrap reveal">
+      <button class="address-toggle" id="addressToggle" type="button" aria-expanded="false" aria-controls="addressPanel"><span><small>06 / BİZİ BULUN</small><strong>Adres bilgisi</strong></span><i class="address-play">+</i></button>
+      <div class="address-panel" id="addressPanel"><div>
+        <div class="address-grid">
+          <div class="address-info">
+            <div class="address-map"><iframe id="addressMap" title="Atabey İskender Google Maps" data-src="https://maps.google.com/maps?q=Atabey%20%C4%B0skender%20Adana&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+            <div class="address-details"><span>ATABEY İSKENDER · ADANA</span><p>Adres bilgisi için haritayı kullanabilir veya yol tarifi alabilirsiniz.</p><p><a class="tel" href="tel:+905415593899">+90 541 559 38 99</a></p>
+              <div class="address-actions"><a class="btn btn-green" href="https://maps.app.goo.gl/GYJTCJjDs95bJpg66?g_st=ac" target="_blank" rel="noopener">Yol tarifi al <span>↗</span></a><a class="btn btn-line" href="tel:+905415593899">Ara <span>↗</span></a></div></div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="iletisim">
+    <div class="contact-showcase">
+      <div class="kicker reveal">05 / Bize ulaşın</div>
+      <h2 class="sec-title reveal">Sipariş ve sorular.</h2>
+      <p class="reveal delay-1">Sipariş vermek, rezervasyon yapmak veya merak ettiklerinizi sormak için bize ulaşın.</p>
+      <div class="contact-actions reveal delay-2">
+        <a class="contact-pill contact-pill-primary" href="https://wa.me/905415593899" target="_blank" rel="noopener">WhatsApp’tan yaz <span>↗</span></a>
+        <a class="contact-pill contact-pill-outline" href="tel:+905415593899">Telefonla ara <span>↗</span></a>
+        <div class="contact-maker">
+          <span class="maker-label">SİTENİN YAPIMCISI</span>
+          <strong>YUSUF BİNGÖL <span class="verified-badge" title="Tasarım rozeti">✓</span></strong>
+        </div>
+        <a class="contact-pill contact-pill-outline" href="https://wa.me/905415593899" target="_blank" rel="noopener">WHATSAPP’TAN İLETİŞİM KUR <span>↗</span></a>
+      </div>
+
+      <div class="sosyal-bar reveal delay-2">
+        <a class="sosyal-btn insta-btn2" href="https://instagram.com/atabey_iskender" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg>
+          <span>Instagram<small>@atabey_iskender</small></span>
+        </a>
+        <a class="sosyal-btn wa-btn2" href="https://wa.me/905415593899" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.5c.3 2.8 2.7 5.2 5.5 5.5l1.2-1.4-1.9-1-.8.7c-.9-.4-1.7-1.2-2.1-2.1l.7-.8-1-1.9z" fill="#fff"/></svg>
+          <span>WhatsApp<small>Hemen yaz</small></span>
+        </a>
+      </div>
+
+      <div class="contact-phone reveal delay-3"><span>DOĞRUDAN İLETİŞİM</span><a href="tel:+905415593899">+90 541 559 38 99</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <a class="brand footer-brand" href="#anasayfa">atabey<small>iskender</small></a>
+  <p>Gelenekten gelen eşsiz lezzet.</p>
+  <a href="#top" class="back-top">BAŞA DÖN ↑</a>
+  <div class="footer-bottom">
+    <span>© 2026 ATABEY İSKENDER</span>
+    <span>1990 YILINDAN BERİ · ADANA’NIN EN LEZZETLİ İSKENDERİ</span>
+    <span class="creator-credit">TASARIM &amp; GELİŞTİRME: <strong>YUSUF BİNGÖL</strong> <span class="verified-badge" title="Onaylı tasarımcı" aria-label="Onaylı mavi tik">✓</span></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* açılış + belirme animasyonları */
+const loader=$('loader');
+let revealStarted=false;
+function startReveal(){
+  if(revealStarted)return;revealStarted=true;
+  loader?.classList.add('done');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+window.addEventListener('load',()=>setTimeout(startReveal,500));
+setTimeout(startReveal,3500);
+
+/* üst menü + ilerleme + hafif paralaks */
+const header=document.querySelector('.topbar'),progress=$('scrollProgress'),heroImage=document.querySelector('.hero-image');
+let tick=false;
+function onScroll(){
+  if(tick)return;tick=true;
+  requestAnimationFrame(()=>{
+    const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
+    header.classList.toggle('scrolled',y>40);
+    if(progress)progress.style.width=(max>0?y/max*100:0)+'%';
+    if(heroImage&&!RM&&y<innerHeight)heroImage.style.translate='0 '+(y*.14).toFixed(1)+'px';
+    tick=false;
+  });
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* mobil menü */
+const menuToggle=$('menuToggle'),mobileMenu=$('mobileMenu');
+function setMenu(o){mobileMenu.classList.toggle('open',o);menuToggle.classList.toggle('active',o);menuToggle.setAttribute('aria-expanded',String(o));document.body.classList.toggle('menu-open',o)}
+menuToggle.addEventListener('click',()=>setMenu(!mobileMenu.classList.contains('open')));
+mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+
+/* menü verisi */
+const menuData = [
+ {id:'doner',name:'DÖNERLER',desc:'Atabey usulü döner ve İskender çeşitleri.',image:'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=85',items:[
+ ['Duble Por. İskender 200 Gr','1000 TL','https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=85'],['1,5 Por. İskender 150 Gr','800 TL','https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=85'],['1 Por. Sade Döner 100 Gr','600 TL','https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1000&q=85'],['1,5 Por. Sade Döner 150 Gr','800 TL','https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1000&q=85'],['1 Por. Pilav Üstü Döner 100 Gr','600 TL','https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=1000&q=85'],['1,5 Por. Pilav Üstü Döner 150 Gr','800 TL','https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=1000&q=85'],['1 Por. İskender Döner 100 Gr','600 TL','https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=85'],['Duble Por. Pilav Üstü Döner 200 Gr','1000 TL','https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=1000&q=85']]},
+ {id:'durum',name:'DÖNER DÜRÜM',desc:'Taptaze ekmek ve lavaşla hazırlanan dürüm çeşitleri.',image:'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=1000&q=85',items:[
+ ['Duble Sandviç Döner 180 Gr','800 TL','https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=1000&q=85'],['1,5 Sandviç Döner 135 Gr','600 TL','https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=1000&q=85'],['Duble Gobit Döner 180 Gr','800 TL','https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1000&q=85'],['1,5 Gobit Döner 135 Gr','600 TL','https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1000&q=85'],['Gobit Döner 90 Gr','400 TL','https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1000&q=85'],['Sandviç Döner 90 Gr','400 TL','https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=1000&q=85'],['Duble Lavaş Dürüm 180 Gr','800 TL','https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=1000&q=85'],['1,5 Lavaş Dürüm 135 Gr','600 TL','https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=1000&q=85']]},
+ {id:'sandvic',name:'SANDVİÇ MENÜ',desc:'Döner menüleri, patates ve içecek eşliğinde.',image:'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=1000&q=85',items:[
+ ['Duble Sandviç Döner Menü 180 Gr','1000 TL','https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85'],['1,5 Por. Sandviç Döner Menü 135 Gr','750 TL','https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85'],['Duble Por. Gobit Döner Menü 180 Gr','1000 TL','https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1000&q=85'],['1,5 Por. Gobit Döner Menü 135 Gr','750 TL','https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1000&q=85'],['1 Por. Gobit Döner Menü 90 Gr','500 TL','https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1000&q=85'],['1 Por. Sandviç Döner Menü 90 Gr','500 TL','https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85']]},
+ {id:'icecek',name:'MEŞRUBATLAR',desc:'Yemeğinize eşlik edecek soğuk içecekler.',image:'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85',items:[
+ ['Pepsi Cola','100 TL','https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=800&q=85'],['Seven Up','100 TL','https://images.unsplash.com/photo-1543255006-d6395b6f1171?auto=format&fit=crop&w=800&q=85'],['Tamek','100 TL','https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=800&q=85'],['Ice Tea','100 TL','https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=800&q=85'],['Ayran','80 TL','https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=800&q=85'],['Şalgam','80 TL','https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=800&q=85'],['Soda','40 TL','https://images.unsplash.com/photo-1559839914-17aae19cec71?auto=format&fit=crop&w=800&q=85'],['Küçük Su','30 TL','https://images.unsplash.com/photo-1559839914-17aae19cec71?auto=format&fit=crop&w=800&q=85']]},
+ {id:'yan',name:'YAN ÜRÜNLER',desc:'Ana yemeğinize eşlik eden tamamlayıcı lezzetler.',image:'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=1000&q=85',items:[['Meyhane Pilavı','100 TL','https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=1000&q=85'],['Pirinç Pilavı','100 TL','https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=1000&q=85']]},
+ {id:'cips',name:'CİPS',desc:'Sıcak ve çıtır patates çeşitleri.',image:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=1000&q=85',items:[['Duble Por. Elma Dilim Cips','240 TL','https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=1000&q=85'],['1,5 Por. Elma Dilim Cips','180 TL','https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=1000&q=85'],['Duble Por. Parmak Cips','240 TL','https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=1000&q=85'],['1,5 Por. Parmak Cips','180 TL','https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=1000&q=85'],['1 Por. Elma Dilim Cips','120 TL','https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=1000&q=85'],['Parmak Cips','120 TL','https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=1000&q=85']]},
+ {id:'tatli',name:'TATLILAR',desc:'Tatlı bir final için geleneksel seçenekler.',image:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85',items:[['Şöbiyet','300 TL','https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85'],['Kadayıf','300 TL','https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1000&q=85']]},
+ {id:'extra',name:'EXTRALAR',desc:'Sofranızı tamamlayan ek lezzetler.',image:'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85',items:[['Ekmek','20 TL','https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=85'],['Yoğurt','50 TL','https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1000&q=85'],['Mısır','50 TL','https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=1000&q=85'],['Turşu','50 TL','https://images.unsplash.com/photo-1599909533730-f9d6f2f6c4f4?auto=format&fit=crop&w=1000&q=85'],['Çoban Salata','60 TL','https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=85'],['Mevsim Salata','70 TL','https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85']]}
+];
+const featuredItems=[['Atabey İskender','1000 TL','https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=85'],['Gobit Döner','400 TL','https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1000&q=85'],['Sandviç Döner','400 TL','https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=1000&q=85'],['Duble Sandviç Menü','1000 TL','https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85'],['Duble Gobit Menü','1000 TL','https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1000&q=85']];
+
+function fmt(n){return n.toLocaleLowerCase('tr').replace(/(^|\s)(\S)/g,(m,a,b)=>a+b.toLocaleUpperCase('tr'))}
+const tabsData=[{id:'fav',name:'Çok sevilenler',desc:'Ustanın önerileri, en çok tercih edilen lezzetler.',items:featuredItems,tag:true}]
+  .concat(menuData.map(c=>({id:c.id,name:fmt(c.name),desc:c.desc,items:c.items})));
+const tabsEl=$('menuTabs'),grid=$('productGrid'),descEl=$('menuDesc');
+function render(tab){
+  descEl.textContent=tab.desc;grid.innerHTML='';
+  tab.items.forEach((it,i)=>{
+    const a=document.createElement('article');a.className='p-card';a.tabIndex=0;a.style.setProperty('--i',i);
+    a.innerHTML=`<div class="p-img"><img src="${it[2]}" alt="${it[0]}" loading="lazy">${tab.tag?'<span class="p-tag">Çok sevilen</span>':''}</div><div class="p-meta"><h3>${it[0]}</h3><span>${it[1]}</span></div><span class="p-more">Detay <i style="font-style:normal">→</i></span>`;
+    const photo=a.querySelector('img');
+    photo.addEventListener('error',()=>{photo.src='https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=85';},{once:true});
+    a.addEventListener('click',()=>openFood(it[0],it[1],it[2]));
+    a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openFood(it[0],it[1],it[2])}});
+    grid.appendChild(a);
+  });
+}
+tabsData.forEach((t,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='tab'+(i===0?' active':'');b.textContent=t.name;b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);
+  b.addEventListener('click',()=>{
+    tabsEl.querySelectorAll('.tab').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-selected','false')});
+    b.classList.add('active');b.setAttribute('aria-selected','true');
+    b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+    render(t);
+  });
+  tabsEl.appendChild(b);
+});
+render(tabsData[0]);
+
+/* ürün penceresi */
+const foodModal=$('foodModal');
+function openFood(name,price,img){
+  activeFood={name,price,img};
+  $('modalTitle').textContent=name;$('modalPrice').textContent='Fiyat: '+price;$('modalImage').src=img;$('modalImage').alt=name;$('modalImage').onerror=()=>{$('modalImage').src='https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=85'};
+  $('modalDescription').textContent='Atabey İskender’in özenle hazırlanan lezzetlerinden biri. Ürün ve sipariş bilgileri için bizimle iletişime geçebilirsiniz.';
+  foodModal.classList.add('open');foodModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+}
+function closeFood(){foodModal.classList.remove('open');foodModal.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+$('modalClose').addEventListener('click',closeFood);
+
+let activeFood=null;
+$('modalCta').textContent='Sepete ekle';
+$('modalCta').addEventListener('click',e=>{e.preventDefault();if(activeFood)addFoodToCart(activeFood.name,activeFood.price)});
+const cart=new Map();
+function moneyText(n){return Math.round(n).toLocaleString('tr-TR')+' TL'}
+function updateCart(){
+  const list=$('cartList');list.innerHTML='';
+  let count=0,total=0;
+  cart.forEach((v,k)=>{
+    count+=v.qty;total+=v.price*v.qty;
+    const row=document.createElement('div');row.className='cart-line';
+    const info=document.createElement('div');
+    const title=document.createElement('strong');title.textContent=k;
+    const sub=document.createElement('small');sub.textContent=moneyText(v.price)+' / adet';
+    info.append(title,sub);
+    const actions=document.createElement('div');actions.className='cart-actions';
+    const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label',k+' azalt');
+    const qty=document.createElement('b');qty.textContent=v.qty;
+    const plus=document.createElement('button');plus.type='button';plus.textContent='+';
+    minus.addEventListener('click',()=>{v.qty--;if(v.qty<=0)cart.delete(k);updateCart()});
+    plus.addEventListener('click',()=>{v.qty++;updateCart()});
+    actions.append(minus,qty,plus);row.append(info,actions);list.append(row);
+  });
+  if(!count)list.innerHTML='<div class="empty-cart">Sepetiniz henüz boş. Menüden bir lezzet seçebilirsiniz.</div>';
+  $('cartCount').textContent=count;$('cartTotal').textContent=moneyText(total);
+  $('checkoutSubmit').disabled=!count;
+}
+function addFoodToCart(name,priceText){
+  const price=parseInt(String(priceText).replace(/[^\d]/g,''),10)||0;
+  if(!price)return;
+  const item=cart.get(name)||{price,qty:0};item.qty++;cart.set(name,item);updateCart();
+  closeFood();openCart();showToast(name+' sepete eklendi');
+}
+function openCart(){ $('cartLayer').classList.add('open');$('cartLayer').setAttribute('aria-hidden','false');document.body.style.overflow='hidden'; }
+function closeCart(){ $('cartLayer').classList.remove('open');$('cartLayer').setAttribute('aria-hidden','true');document.body.style.overflow=''; }
+$('cartFab').addEventListener('click',openCart);
+$('cartClose').addEventListener('click',closeCart);
+$('cartLayer').addEventListener('click',e=>{if(e.target===$('cartLayer'))closeCart()});
+$('checkoutForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!cart.size)return;
+  const button=$('checkoutSubmit');button.disabled=true;button.textContent='Bağlantı kuruluyor…';
+  $('paymentMessage').textContent='';
+  const form=new FormData(e.currentTarget);
+  const payload={customer:{name:form.get('name'),email:form.get('email'),phone:form.get('phone'),address:form.get('address')},
+    items:Array.from(cart,([name,v])=>({name,quantity:v.qty}))};
+  try{
+    const response=await fetch('/api/paytr/token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const data=await response.json();
+    if(!response.ok||!data.token)throw new Error(data.error||'Ödeme başlatılamadı.');
+    const frame=$('paymentFrame');frame.innerHTML='';
+    const iframe=document.createElement('iframe');iframe.title='PayTR güvenli ödeme';iframe.src='https://www.paytr.com/odeme/guvenli/'+encodeURIComponent(data.token);
+    frame.append(iframe);frame.classList.add('open');
+    const script=document.createElement('script');script.src='https://www.paytr.com/js/iframeResizer.min.js?v2';script.onload=()=>{if(window.iFrameResize)window.iFrameResize({},iframe)};document.body.append(script);
+    $('paymentMessage').textContent='Güvenli ödeme ekranı açıldı. Ödeme onayı, PayTR sunucu bildirimiyle doğrulanır.';
+    button.textContent='Ödeme ekranı açık';
+  }catch(err){
+    $('paymentMessage').textContent=err.message.includes('Failed to fetch')?'Ödeme sunucusu henüz kurulmamış. İşletme hesabı ve sunucu bağlantısı tamamlandığında burada açılacak.':err.message;
+    button.disabled=false;button.textContent='Online ödemeye geç';
+  }
+});
+updateCart();
+
+foodModal.addEventListener('click',e=>{if(e.target===foodModal)closeFood()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFood()});
+
+/* bildirim */
+const toast=$('toast');let toastTimer;
+function showToast(m){toast.textContent=m;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3600)}
+
+/* dokunma geri bildirimi (iOS hissi) */
+document.querySelectorAll('.btn,.nav-cta,.contact-pill,.sosyal-btn,.back-top,.address-toggle').forEach(el=>{
+  el.addEventListener('click',()=>{el.classList.remove('tap-feedback');void el.offsetWidth;el.classList.add('tap-feedback');setTimeout(()=>el.classList.remove('tap-feedback'),520)});
+  el.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'||!el.classList.contains('btn'))return;
+    const r=el.getBoundingClientRect(),s=Math.max(r.width,r.height)*1.25,p=document.createElement('span');
+    p.className='tap-ripple';p.style.width=p.style.height=s+'px';p.style.left=(e.clientX-r.left-s/2)+'px';p.style.top=(e.clientY-r.top-s/2)+'px';
+    el.appendChild(p);setTimeout(()=>p.remove(),700);
+  });
+});
+
+/* adres paneli */
+(function(){
+  const sec=$('adres'),btn=$('addressToggle'),vid=$('addressVideo'),map=$('addressMap');
+  function setOpen(o){
+    sec.classList.toggle('open',o);btn.setAttribute('aria-expanded',String(o));
+    if(o){if(!map.src||map.src==='about:blank')map.src=map.dataset.src;setTimeout(()=>sec.scrollIntoView({behavior:'smooth',block:'start'}),120)}
+  }
+  btn.addEventListener('click',()=>setOpen(!sec.classList.contains('open')));
+  if(location.hash==='#adres')setTimeout(()=>setOpen(true),600);
+  document.querySelectorAll('a[href="#adres"]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>{if(!sec.classList.contains('open'))setOpen(true)},500)));
+})();
+
+/* kırık görsel yedeği */
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&!t.dataset.fb){t.dataset.fb='1';t.src="data:image/svg+xml;utf8,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect width='400' height='300' fill='#e3dfd0'/><circle cx='200' cy='150' r='46' fill='none' stroke='#0b4a38'/><text x='200' y='166' font-size='46' text-anchor='middle' fill='#0b4a38' font-family='sans-serif'>a</text></svg>")}},true);
+</script>
+
+<button class="cart-fab" id="cartFab" type="button" aria-label="Sepeti aç">
+  <span>Sepetim</span><span class="cart-count" id="cartCount">0</span>
+</button>
+<div class="cart-layer" id="cartLayer" aria-hidden="true">
+  <section class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="cart-head"><h2 id="cartTitle">Sepetim</h2><button class="cart-close" id="cartClose" type="button" aria-label="Kapat">×</button></div>
+    <div class="cart-list" id="cartList"><div class="empty-cart">Sepetiniz henüz boş.</div></div>
+    <div class="cart-total"><span>Toplam</span><span id="cartTotal">0 TL</span></div>
+    <form class="checkout-form" id="checkoutForm">
+      <label>Ad soyad<input name="name" autocomplete="name" required maxlength="80" placeholder="Adınız ve soyadınız"></label>
+      <label>E-posta<input name="email" type="email" autocomplete="email" required maxlength="100" placeholder="ornek@mail.com"></label>
+      <label>Telefon<input name="phone" type="tel" autocomplete="tel" required maxlength="20" placeholder="05xx xxx xx xx"></label>
+      <label>Teslimat adresi<textarea name="address" autocomplete="street-address" required maxlength="400" rows="3" placeholder="Açık adresiniz"></textarea></label>
+      <button class="checkout-submit" id="checkoutSubmit" type="submit" disabled>Online ödemeye geç</button>
+      <p class="checkout-note">Kart bilgileriniz bu sitede tutulmaz. Ödeme, işletmenin onaylı PayTR hesabı üzerinden güvenli ödeme ekranında tamamlanır. Ödeme altyapısı sunucu ve işletme hesabı kurulana kadar canlı değildir.</p>
+    </form>
+    <div class="payment-frame" id="paymentFrame"></div>
+    <p class="checkout-note" id="paymentMessage" role="status" aria-live="polite"></p>
+  </section>
+</div>
+
+</body>
+</html>
